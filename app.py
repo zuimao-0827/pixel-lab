@@ -94,12 +94,14 @@ def func_kernel(img, preset, strength):
 
 
 def func_contour(img, threshold, min_area):
-    """輪廓偵測：二值化後以 findContours 描出物體外框。
+    """輪廓偵測：先用 Canny 抓邊緣，再以 findContours 沿邊緣描出
+    各物體外框。threshold 為 Canny 低門檻（高門檻自動取兩倍）。
     回傳 (畫好輪廓的影像, 輪廓總數, 實際顯示數)。"""
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    _, binary = cv2.threshold(gray, threshold, 255, cv2.THRESH_BINARY)
+    gray = cv2.GaussianBlur(gray, (5, 5), 0)
+    edges = cv2.Canny(gray, threshold, threshold * 2)
     contours, _ = cv2.findContours(
-        binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     dst = img.copy()
     shown = 0
     for contour in contours:
@@ -168,8 +170,8 @@ FUNCTIONS = {
                 "3×3 小矩陣在影像上滑動、對應相乘再相加得到新像素，"
                 "核的數值決定銳化、浮雕或邊緣效果。"),
     "contour": ("輪廓偵測（Contour Detection）",
-                "先二值化切開物體與背景，再沿白色區域邊界描出輪廓，"
-                "最小面積可濾掉小雜點。"),
+                "先用 Canny 抓出邊緣，再沿邊緣描出各物體的外框，"
+                "最小面積可濾掉小雜點，只留下主要物體。"),
 }
 
 
@@ -270,7 +272,7 @@ def main():
         strength = st.sidebar.slider("套用強度（%）", 0, 100, 100, step=5)
         result = func_kernel(img, preset, strength / 100)
     else:  # contour
-        t = st.sidebar.slider("二值化門檻值 Threshold", 0, 255, 127)
+        t = st.sidebar.slider("邊緣門檻值 Canny Threshold", 0, 255, 50)
         min_area = st.sidebar.slider("最小輪廓面積（像素）", 0, 5000, 200,
                                      step=50)
         result, total, shown = func_contour(img, t, min_area)
