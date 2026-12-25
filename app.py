@@ -185,7 +185,8 @@ def to_rgb(img):
 def main():
     import streamlit as st
 
-    st.set_page_config(page_title="像素工坊 Pixel Lab", layout="wide")
+    st.set_page_config(page_title="像素工坊 Pixel Lab", page_icon="🍎",
+                       layout="wide")
     st.title("像素工坊 Pixel Lab")
     st.write("上傳一張圖，馬上玩九種影像處理功能，拉動滑桿即時看效果。")
 
