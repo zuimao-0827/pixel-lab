@@ -1,6 +1,6 @@
 # 像素工坊 Pixel Lab（Python 版）
 
-> **執行網址（點開就能用，免安裝）：** （部署到 Streamlit Community Cloud 後填入，形如 https://你的app名.streamlit.app ）
+> **執行網址（點開就能用，免安裝）：** https://pixel-lab-zuimao.streamlit.app/
 
 一支以 Python + OpenCV + Streamlit 實作的影像處理小程式：上傳圖片、選擇功能、拉動滑桿，馬上看到處理前後對照，還能把結果下載下來。
 
