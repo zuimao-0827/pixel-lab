@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-像素工坊 Pixel Lab（Python 版）
+影像處理期末專題
 數位影像處理期末作業：以 OpenCV + Streamlit 實作的影像處理小程式。
 
 執行方式：
@@ -185,9 +185,9 @@ def to_rgb(img):
 def main():
     import streamlit as st
 
-    st.set_page_config(page_title="像素工坊 Pixel Lab", page_icon="🍎",
+    st.set_page_config(page_title="影像處理期末專題", page_icon="🍎",
                        layout="wide")
-    st.title("像素工坊 Pixel Lab")
+    st.title("影像處理期末專題")
     st.write("上傳一張圖，馬上玩九種影像處理功能，拉動滑桿即時看效果。")
 
     # ---- 影像來源 ----
